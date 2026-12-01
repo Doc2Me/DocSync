@@ -1,0 +1,618 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocSync configuration (version 1)",
+  "description": "Project discovery entry points and DocSync resource selection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "project"
+      ]
+    },
+    {
+      "required": [
+        "projects"
+      ],
+      "properties": {
+        "projects": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "properties": {
+    "version": {
+      "const": 1,
+      "type": "integer",
+      "description": "Configuration format version, not the project release or DocSync package version. Version 1 is currently required.",
+      "examples": [
+        1
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text",
+          "description": "Project display name used to identify and scope documentation requests.",
+          "examples": [
+            "DocSync",
+            "Example Project"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Brief description of the project's purpose. If omitted, discover it from project sources.",
+          "examples": [
+            "On-demand documentation system."
+          ]
+        },
+        "website": {
+          "$ref": "#/$defs/httpUrl",
+          "description": "Public HTTP(S) project website or primary discovery entry point.",
+          "examples": [
+            "https://example.org/"
+          ]
+        }
+      },
+      "description": "Identity of the described software project. Required unless projects contains at least one configuration reference.",
+      "examples": [
+        {
+          "name": "DocSync",
+          "description": "On-demand documentation system.",
+          "website": "https://github.com/Doc2Me/DocSync"
+        }
+      ]
+    },
+    "repositories": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/repository"
+      },
+      "description": "Named Git repositories containing project knowledge. Discover the current checkout when omitted. Repository IDs are project-local identifiers.",
+      "examples": [
+        {
+          "core": {
+            "url": "https://github.com/example-org/core"
+          },
+          "frontend": {
+            "url": "https://github.com/example-org/frontend"
+          }
+        },
+        {
+          "code": {
+            "path": "./",
+            "exclude": [
+              "**/node_modules/**",
+              "**/vendor/**"
+            ]
+          }
+        }
+      ]
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "documentation": {
+          "$ref": "#/$defs/locations",
+          "description": "Existing user or developer documentation, reference material and learning resources. Omit or leave empty if discoverable from other sources.",
+          "examples": [
+            [
+              "https://example.org/documentation/",
+              "https://developers.example.org/"
+            ],
+            [
+              "./docs"
+            ]
+          ]
+        },
+        "specifications": {
+          "$ref": "#/$defs/locations",
+          "description": "Locations of formal specifications and technical contracts, not general reference documentation. Omit or leave empty if none are configured.",
+          "examples": [
+            [
+              "./specifications"
+            ],
+            [
+              "https://example.org/specifications/"
+            ]
+          ]
+        },
+        "decisions": {
+          "$ref": "#/$defs/locations",
+          "description": "Entry points for proposals, meeting records, architectural decisions and accepted decisions. A proposal is not proof of acceptance.",
+          "examples": [
+            [
+              "https://community.example.org/"
+            ],
+            [
+              "./docs/decisions"
+            ]
+          ]
+        },
+        "releases": {
+          "$ref": "#/$defs/locations",
+          "description": "Additional release archives, version records or changelogs. Releases discoverable from configured repositories need not be repeated.",
+          "examples": [
+            [
+              "https://example.org/releases/"
+            ],
+            [
+              "./CHANGELOG.md"
+            ]
+          ]
+        },
+        "issue_trackers": {
+          "$ref": "#/$defs/locations",
+          "description": "Additional issue tracker locations, particularly trackers not discoverable from repository metadata.",
+          "examples": [
+            [
+              "https://issues.example.org/"
+            ]
+          ]
+        }
+      },
+      "description": "Additional knowledge discovery entry points. Lists are not exhaustive; follow relevant links and discover repository-native sources as needed.",
+      "examples": [
+        {
+          "documentation": [
+            "https://developers.example.org/"
+          ],
+          "issue_trackers": [
+            "https://issues.example.org/"
+          ]
+        }
+      ]
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "description": "Inline governance description, one policy location, a list of policy locations, or null. A description is a context claim, not proof of specific approval rights.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "$ref": "#/$defs/locations"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            "Liberal contribution",
+            "./GOVERNANCE.md",
+            [
+              "https://example.org/governance/"
+            ],
+            null
+          ]
+        }
+      },
+      "description": "Project governance context. Discover current decision-makers and approval procedures from project sources."
+    },
+    "contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "guidelines": {
+          "$ref": "#/$defs/optionalLocations",
+          "description": "Location(s) of contribution guidelines and contributor onboarding resources.",
+          "examples": [
+            "./CONTRIBUTING.md",
+            [
+              "https://community.example.org/handbook/"
+            ],
+            null
+          ]
+        },
+        "code_of_conduct": {
+          "$ref": "#/$defs/optionalLocations",
+          "description": "Location(s) of the applicable code of conduct.",
+          "examples": [
+            "./CODE_OF_CONDUCT.md",
+            "https://www.contributor-covenant.org/version/3/0/code_of_conduct/",
+            null
+          ]
+        },
+        "development_setup": {
+          "$ref": "#/$defs/optionalLocations",
+          "description": "Location(s) of instructions for setting up a local contribution environment.",
+          "examples": [
+            "./docs/development.md",
+            [
+              "https://community.example.org/development/setup/"
+            ],
+            null
+          ]
+        }
+      },
+      "description": "Entry points for contribution workflows and policies. Omitted values, null and empty lists allow discovery from project sources."
+    },
+    "editorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+          "description": "Default output language tag. If omitted, use the requested language or infer it from the request.",
+          "examples": [
+            "en",
+            "en-US",
+            "sr-Latn"
+          ]
+        },
+        "glossary": {
+          "$ref": "#/$defs/optionalLocations",
+          "description": "Location(s) for project-specific terminology and vocabulary.",
+          "examples": [
+            "https://example.org/documentation/glossary/",
+            "./docs/glossary.md",
+            null
+          ]
+        },
+        "style_guide": {
+          "$ref": "#/$defs/optionalLocations",
+          "description": "Location(s) of the project's documentation style and editorial conventions.",
+          "examples": [
+            "https://community.example.org/docs/style-guide/",
+            "./docs/style-guide.md",
+            null
+          ]
+        }
+      },
+      "description": "Default output language, project terminology and editorial guidance. Discover missing guidance from configured project sources."
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/resourceSelection",
+          "description": "Context discovery and interpretation resources. Omit or use {} for all. Select by exact resource ID; check required dependencies.",
+          "examples": [
+            {},
+            {
+              "include": [
+                "project",
+                "sources"
+              ]
+            }
+          ]
+        },
+        "personas": {
+          "$ref": "#/$defs/resourceSelection",
+          "description": "Audience definitions available for selection and additive inheritance. Omit or use {} for all. Select by exact resource ID; check required dependencies.",
+          "examples": [
+            {},
+            {
+              "include": [
+                "end-user",
+                "contributor"
+              ]
+            }
+          ]
+        },
+        "skills": {
+          "$ref": "#/$defs/resourceSelection",
+          "description": "Documentation workflows available for the request. Omit or use {} for all. Select by exact resource ID; check required dependencies.",
+          "examples": [
+            {},
+            {
+              "include": [
+                "generate-tutorial",
+                "generate-how-to"
+              ]
+            }
+          ]
+        },
+        "standards": {
+          "$ref": "#/$defs/resourceSelection",
+          "description": "Quality and evidence requirements available to selected workflows. Omit or use {} for all. Select by exact resource ID; check required dependencies.",
+          "examples": [
+            {},
+            {
+              "exclude": [
+                "example-standard"
+              ]
+            }
+          ]
+        },
+        "templates": {
+          "$ref": "#/$defs/resourceSelection",
+          "description": "Reusable output structure resources. Omit or use {} for all. Select by exact resource ID; check required dependencies.",
+          "examples": [
+            {},
+            {
+              "include": [
+                "example-template"
+              ]
+            }
+          ]
+        }
+      },
+      "description": "Controls eligibility of DocSync resource collections. Each collection defaults to all available resources; include and exclude are mutually exclusive.",
+      "examples": [
+        {
+          "personas": {
+            "include": [
+              "end-user",
+              "contributor"
+            ]
+          }
+        }
+      ]
+    },
+    "projects": {
+      "$ref": "#/$defs/locations",
+      "description": "References to additional DocSync configuration files, not project names. Each project retains independent context. Relative references resolve against the declaring configuration.",
+      "examples": [
+        [
+          "./project-a.docsync-config.yml",
+          "./project-b.docsync-config.yml"
+        ],
+        [
+          "https://example.org/configs/project.docsync-config.yml"
+        ]
+      ]
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Nonempty text containing at least one non-whitespace character."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+      "description": "Stable lowercase resource or repository ID, with optional hyphen or underscore separators.",
+      "examples": [
+        "end-user",
+        "core"
+      ]
+    },
+    "httpUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^\\s/]+(?:/[^\\s]*)?$",
+      "description": "Absolute HTTP(S) URL. Do not embed credentials.",
+      "examples": [
+        "https://example.org/docs/"
+      ]
+    },
+    "localPath": {
+      "type": "string",
+      "pattern": "^(?:\\./|\\.\\./|/)[^\\r\\n]*$",
+      "description": "Absolute POSIX path or explicitly relative path beginning with ./ or ../. Resolve relative to the declaring configuration.",
+      "examples": [
+        "./docs",
+        "../project",
+        "/workspace/project"
+      ]
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/httpUrl"
+        },
+        {
+          "$ref": "#/$defs/localPath"
+        }
+      ],
+      "description": "HTTP(S) URL or absolute or explicitly relative filesystem path.",
+      "examples": [
+        "https://example.org/docs/",
+        "./docs"
+      ]
+    },
+    "locations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/location"
+      },
+      "description": "List of distinct discovery locations. An empty list provides no explicit entry points.",
+      "examples": [
+        [
+          "./docs",
+          "https://example.org/docs/"
+        ],
+        []
+      ]
+    },
+    "optionalLocations": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/location"
+        },
+        {
+          "$ref": "#/$defs/locations"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "One discovery location, a list of distinct locations, or null. Null and an empty list mean discover the information if needed.",
+      "examples": [
+        "./CONTRIBUTING.md",
+        [
+          "https://example.org/contributing/"
+        ],
+        null
+      ]
+    },
+    "globList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "description": "Distinct case-sensitive globs matching full repository-relative paths. * and ? match within a segment; ** as a whole segment matches zero or more segments.",
+      "examples": [
+        [
+          "src/**"
+        ],
+        [
+          "**/node_modules/**",
+          "**/vendor/**"
+        ]
+      ]
+    },
+    "idList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Distinct exact IDs of available resources, not display names or filenames. Examples are illustrative, not an enumeration.",
+      "examples": [
+        [
+          "end-user",
+          "contributor"
+        ]
+      ]
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/httpUrl",
+          "description": "HTTP(S) URL of the remote Git repository. May be paired with path to identify the same checkout.",
+          "examples": [
+            "https://github.com/Doc2Me/DocSync"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/localPath",
+          "description": "Existing local Git checkout, absolute or relative to the configuration. May be paired with url to identify the same repository.",
+          "examples": [
+            "./",
+            "../example-project"
+          ]
+        },
+        "include": {
+          "$ref": "#/$defs/globList",
+          "description": "Only repository files matching these root-relative globs are eligible. An empty list selects none. Cannot coexist with exclude.",
+          "examples": [
+            [
+              "src/**",
+              "docs/**"
+            ],
+            []
+          ]
+        },
+        "exclude": {
+          "$ref": "#/$defs/globList",
+          "description": "Matching repository files are ineligible; all other files are eligible. An empty list excludes none. Cannot coexist with include.",
+          "examples": [
+            [
+              "**/node_modules/**",
+              "**/vendor/**"
+            ],
+            []
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ]
+        }
+      ],
+      "not": {
+        "required": [
+          "include",
+          "exclude"
+        ]
+      },
+      "description": "A named repository declaration. Provide url, path or both for the same repository. Omit filters for all files; include and exclude cannot coexist.",
+      "examples": [
+        {
+          "url": "https://github.com/Doc2Me/DocSync",
+          "exclude": [
+            "**/node_modules/**",
+            "**/vendor/**"
+          ]
+        },
+        {
+          "path": "./",
+          "include": [
+            "src/**"
+          ]
+        }
+      ]
+    },
+    "resourceSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "include": {
+          "$ref": "#/$defs/idList",
+          "description": "Only resources with these exact IDs are eligible. An empty list selects none. Cannot coexist with exclude.",
+          "examples": [
+            [
+              "end-user",
+              "contributor"
+            ],
+            []
+          ]
+        },
+        "exclude": {
+          "$ref": "#/$defs/idList",
+          "description": "Resources with these exact IDs are ineligible; all other available resources are eligible. An empty list excludes none. Cannot coexist with include.",
+          "examples": [
+            [
+              "example-resource"
+            ],
+            []
+          ]
+        }
+      },
+      "not": {
+        "required": [
+          "include",
+          "exclude"
+        ]
+      },
+      "description": "Select eligible resources from one collection. Omitting both filters makes all available resources eligible. Both filters together are invalid.",
+      "examples": [
+        {},
+        {
+          "include": [
+            "end-user",
+            "contributor"
+          ]
+        },
+        {
+          "exclude": [
+            "example-resource"
+          ]
+        }
+      ]
+    }
+  }
+}
