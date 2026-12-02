@@ -10,6 +10,27 @@ The user does not need to explicitly request DocSync, name a skill, identify a d
 
 Respect the working environment's existing agent instructions, permissions and project policies.
 
+## Execution requirements
+
+The following stages are mandatory for every activated request and must be completed in order:
+
+1. Resolve and validate the active configuration.
+2. Resolve the target project or projects.
+3. Establish resource eligibility.
+4. Resolve the information need and select applicable personas and skills.
+5. Load the selected resources and their required dependencies.
+6. Discover and evaluate project evidence according to the selected workflow.
+7. Generate and validate the response.
+8. Deliver the response.
+
+Do not begin drafting the response before completing stages 1–6.
+
+Do not deliver the response before completing validation.
+
+Reading this file, discovering resources or summarizing the DocSync framework does not constitute execution of the workflow.
+
+If a mandatory stage cannot be completed, identify the limitation rather than silently skipping it.
+
 ## Configuration
 
 Use the working environment's `docsync-config.yml` as the single configuration entry point.
@@ -156,3 +177,29 @@ Keep provenance, verification results and limitations traceable according to the
 Separate verification metadata from publishable content where appropriate.
 
 Do not create, modify or publish project files or external resources unless requested and authorized.
+
+Deliver only content that serves the reader's information need and the required verification metadata.
+
+Do not include conversational boilerplate, task completion announcements, redundant summaries of the generated response or unsolicited follow-up offers.
+
+## Execution report
+
+Append a DocSync execution report to every response produced using the DocSync workflow.
+
+The report must contain:
+
+- Active configuration file.
+- Resolved project or projects.
+- Selected personas, including inherited personas.
+- Selected skills.
+- Loaded context resources.
+- Applied standards.
+- Used templates.
+- Validation status.
+- Unresolved limitations.
+
+Report actual execution, not intended execution. Do not list resources that were not loaded or applied.
+
+If a stage was skipped or could not be completed, explicitly report it and explain why.
+
+Keep the execution report separate from the requested content. Use a YAML code block for consistent, machine-readable output.
