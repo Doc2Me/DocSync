@@ -1,6 +1,4 @@
-## DocSync
-
-## DocSync
+# DocSync
 
 For every request involving knowledge about a configured software project, execute the DocSync workflow.
 
