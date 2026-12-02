@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=./docsync-config.schema.json
+version: 1
+
+project:
+  name: DocSync
+  description: On-demand documentation system.
+  website: https://github.com/Doc2Me/DocSync
+
+repositories:
+  code:
+    url: https://github.com/Doc2Me/DocSync
+    exclude:
+      - "**/node_modules/**"
+      - "**/vendor/**"
+
+sources:
+  documentation:
+    - ./docs
+  specifications: []
+  decisions: []
+  releases: []
+  issue_trackers:
+    - https://github.com/Doc2Me/DocSync/issues
+
+governance:
+  policy: Liberal contribution
+
+contribution:
+  guidelines: null
+  code_of_conduct: https://www.contributor-covenant.org/version/3/0/code_of_conduct/
+  development_setup: null
+
+editorial:
+  language: en
+  glossary: null
+  style_guide: null
+
+resources:
+  context: {}
+  personas: {}
+  skills: {}
+  standards: {}
+  templates: {}
+
+projects: []
