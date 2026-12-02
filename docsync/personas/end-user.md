@@ -2,7 +2,6 @@
 id: end-user
 name: End-user
 description: "Uses the software to accomplish a practical task"
-version: "1.0.0"
 ---
 
 # Persona: End-user

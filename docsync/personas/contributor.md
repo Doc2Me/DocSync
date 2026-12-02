@@ -2,7 +2,6 @@
 id: contributor
 name: Contributor
 description: "Offers changes, feedback, or other work to the open-source project."
-version: "1.0.0"
 ---
 
 # Persona: Contributor

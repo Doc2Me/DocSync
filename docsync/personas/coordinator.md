@@ -2,7 +2,6 @@
 id: coordinator
 name: Coordinator
 description: "Organises collaborative work and communication across project participants."
-version: "1.0.0"
 ---
 
 # Persona: Coordinator

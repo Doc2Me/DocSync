@@ -2,7 +2,6 @@
 id: developer
 name: Developer
 description: "Develops software using, extending, or interacting with the project."
-version: "1.0.0"
 ---
 
 # Persona: Developer

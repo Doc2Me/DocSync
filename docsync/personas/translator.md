@@ -2,7 +2,6 @@
 id: translator
 name: Translator
 description: "Adapts project content for another language or locale."
-version: "1.0.0"
 ---
 
 # Persona: Translator

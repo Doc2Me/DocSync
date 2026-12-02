@@ -1,6 +1,5 @@
 ---
 id: diataxis
-version: "1.0.0"
 ---
 
 # Diátaxis standard
