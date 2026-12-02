@@ -2,7 +2,6 @@
 id: documentarian
 name: Documentarian
 description: "Creates, organises, evaluates, or maintain project documentation."
-version: "1.0.0"
 ---
 
 # Persona: Documentarian

@@ -1,6 +1,5 @@
 ---
 id: accuracy
-version: "1.0.0"
 ---
 
 # Accuracy standard

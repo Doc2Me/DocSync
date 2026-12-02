@@ -2,7 +2,6 @@
 id: integrator
 name: Integrator
 description: "Connects the software with other software or environments."
-version: "1.0.0"
 ---
 
 # Persona: Integrator

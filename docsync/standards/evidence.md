@@ -1,6 +1,5 @@
 ---
 id: evidence
-version: "1.0.0"
 ---
 
 # Evidence standard

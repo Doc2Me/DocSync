@@ -2,7 +2,6 @@
 id: maintainer
 name: Maintainer
 description: "Sustains the quality, continuity, and lifecycle of project access."
-version: "1.0.0"
 ---
 
 # Persona: Maintainer
